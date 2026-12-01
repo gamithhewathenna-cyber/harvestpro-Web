@@ -128,7 +128,7 @@ $pricingDefaults = [
         'btn_text' => 'Purchase Basic System', 'btn_link' => '#contact',
     ],
     2 => [
-        'label' => 'Professional Tier', 'name' => 'Harvest Pro Factory, Payroll & Operations Suite', 'price' => '4,999',
+        'label' => 'Professional Tier', 'name' => 'Harvest Pro Factory, Payroll & Operations Suite', 'price' => '5,000',
         'included' => 'Everything in Basic Tier, plus:', 'badge' => 'Recommended',
         'features' => "Tea Factory:\nTea Factory Operations\nLeaf Intake & Weighing\nProcessing & Quality Grading\nFactory Inventory & Stock\nBuyer & Sales Management\nFactory Reports & Analytics\nPayroll:\nAutomated Payroll Processing\nWorker & Plantation Payroll Views\nDaily Payroll Summary\nPayment Tracking & History\nBulk Payment Actions\nEPF / ETF contributions, Form C & R4\nEmployee loan recoveries",
         'btn_text' => 'Get Factory & Payroll', 'btn_link' => '#contact',

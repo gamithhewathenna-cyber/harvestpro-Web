@@ -61,7 +61,7 @@ function field_groups(): array
 
                 'pricing2_label'          => ['Tier 2 — Label (e.g. Professional Tier)', 'text'],
                 'pricing2_name'           => ['Tier 2 — Plan Name', 'text'],
-                'pricing2_price'          => ['Tier 2 — Monthly Price per Estate (LKR, e.g. 4,999)', 'text'],
+                'pricing2_price'          => ['Tier 2 — Monthly Price per Estate (LKR, e.g. 5,000)', 'text'],
                 'pricing2_badge'          => ['Tier 2 — Badge (e.g. Recommended)', 'text'],
                 'pricing2_included_label' => ['Tier 2 — "Everything in..." Line', 'text'],
                 'pricing2_features'       => ['Tier 2 — Additional Features (a line ending with ":" becomes a group heading, e.g. "Payroll:")', 'lines'],
