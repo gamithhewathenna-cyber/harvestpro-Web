@@ -122,7 +122,7 @@ $howTags = array_filter(array_map('trim', explode('|', setting('how_tags'))));
 // Pricing section (fixed set of 2 plan tiers, with a Monthly / Annually toggle)
 $pricingDefaults = [
     1 => [
-        'label' => 'Basic Tier', 'name' => 'Harvest Pro Base Estate Management Plan', 'price' => '2,000',
+        'label' => 'Basic Tier', 'name' => 'Harvest Pro Base Estate Management Plan', 'price' => '1,999',
         'included' => '', 'badge' => '',
         'features' => "Dashboard & Estate Overview\nEmployee & User Management\nService & Daily Assignment\nExpense Tracking\nReminders & Calendar\nReports (Excel & PDF)\nMulti-language Support",
         'btn_text' => 'Purchase Basic System', 'btn_link' => '#contact',
