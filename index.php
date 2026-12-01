@@ -119,35 +119,41 @@ $liveFeedConfig = [
 // How-it-helps tags
 $howTags = array_filter(array_map('trim', explode('|', setting('how_tags'))));
 
-// Pricing section (fixed set of 3 plan tiers)
-$trialNote = '14-day free trial on online signup. No charge until you subscribe.';
+// Pricing section (fixed set of 2 plan tiers, with a Monthly / Annually toggle)
 $pricingDefaults = [
     1 => [
         'label' => 'Basic Tier', 'name' => 'Harvest Pro Base Estate Management Plan', 'price' => '2,000',
-        'note' => $trialNote, 'included' => '', 'badge' => '',
-        'features' => "Dashboard & Estate Overview\nEmployee & User Management\nService & Daily Assignment\nExpense Tracking\nReminders & Calendar\nReports (Excel & PDF)\nData Backups\nMulti-language Support",
+        'included' => '', 'badge' => '',
+        'features' => "Dashboard & Estate Overview\nEmployee & User Management\nService & Daily Assignment\nExpense Tracking\nReminders & Calendar\nReports (Excel & PDF)\nMulti-language Support",
+        'btn_text' => 'Purchase Basic System', 'btn_link' => '#contact',
     ],
     2 => [
-        'label' => 'Mid Tier', 'name' => 'Harvest Pro Automated Payroll & Estate Plan', 'price' => '5,000',
-        'note' => $trialNote, 'included' => 'Everything in Basic Tier, plus:', 'badge' => 'Recommended',
-        'features' => "Tea Factory Operations\nLeaf Intake & Weighing\nProcessing & Quality Grading\nFactory Inventory & Stock\nBuyer & Sales Management\nFactory Reports & Analytics",
-    ],
-    3 => [
-        'label' => 'Top Tier', 'name' => 'Harvest Pro Complete Tea Factory & Operations Suite', 'price' => '10,000',
-        'note' => $trialNote, 'included' => 'Everything in Mid Tier, plus:', 'badge' => '',
-        'features' => "Automated Payroll Processing\nWorker & Plantation Payroll Views\nDaily Payroll Summary\nPayment Tracking & History\nBulk Payment Actions\nEPF / ETF contributions, Form C & R4\nEmployee loan recoveries",
+        'label' => 'Professional Tier', 'name' => 'Harvest Pro Factory, Payroll & Operations Suite', 'price' => '4,999',
+        'included' => 'Everything in Basic Tier, plus:', 'badge' => 'Recommended',
+        'features' => "Tea Factory Operations\nLeaf Intake & Weighing\nProcessing & Quality Grading\nFactory Inventory & Stock\nBuyer & Sales Management\nFactory Reports & Analytics\nAutomated Payroll Processing\nWorker & Plantation Payroll Views\nDaily Payroll Summary\nPayment Tracking & History\nBulk Payment Actions\nEPF / ETF contributions, Form C & R4\nEmployee loan recoveries",
+        'btn_text' => 'Get Factory & Payroll', 'btn_link' => '#contact',
     ],
 ];
+// Annual price = 12 months minus the discount, worked out from the monthly
+// price so the admin only ever maintains one number per plan.
+$pricingDiscount = max(0, min(100, (float) setting('pricing_annual_discount', '10')));
+$pricingNoteMonthly = setting('pricing_note_monthly', 'Price is per estate, per month. Extra estates are billed at this same rate.');
+$pricingNoteAnnual  = setting('pricing_note_annual', 'Price is per estate, per year (billed annually). Extra estates are billed at this same rate.');
 $pricingTiers = [];
 foreach ($pricingDefaults as $n => $def) {
+    $monthly = setting("pricing{$n}_price", $def['price']);
+    $monthlyNum = (float) preg_replace('/[^0-9.]/', '', $monthly);
+    $annual = $monthlyNum > 0 ? number_format(round($monthlyNum * 12 * (1 - $pricingDiscount / 100))) : $monthly;
     $pricingTiers[] = [
         'label'    => setting("pricing{$n}_label", $def['label']),
         'name'     => setting("pricing{$n}_name", $def['name']),
-        'price'    => setting("pricing{$n}_price", $def['price']),
-        'note'     => setting("pricing{$n}_note", $def['note']),
+        'price'    => $monthly,
+        'annual'   => $annual,
         'badge'    => $def['badge'] !== '' ? setting("pricing{$n}_badge", $def['badge']) : '',
         'included' => $def['included'] !== '' ? setting("pricing{$n}_included_label", $def['included']) : '',
         'features' => array_filter(array_map('trim', explode("\n", setting("pricing{$n}_features", $def['features'])))),
+        'btn_text' => setting("pricing{$n}_btn_text", $def['btn_text']),
+        'btn_link' => setting("pricing{$n}_btn_link", $def['btn_link']),
         'featured' => $n === 2,
     ];
 }
@@ -211,7 +217,7 @@ $pageImg   = absolute_url(resolve_image_url($heroSlides[0]['image'] ?? '', 'asse
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <?php endif; ?>
-<link rel="stylesheet" href="assets/css/style.css?v=6.2">
+<link rel="stylesheet" href="assets/css/style.css?v=6.3">
 <?php if ($themePrimary !== '' || $themeAccent !== ''): ?>
 <style>
 :root {
@@ -367,28 +373,41 @@ $pageImg   = absolute_url(resolve_image_url($heroSlides[0]['image'] ?? '', 'asse
     <h2 class="pricing-title"><?= e(setting('pricing_title', 'Choose Your Plan')) ?></h2>
     <p class="pricing-subtitle"><?= e(setting('pricing_subtitle', 'Scale from basic estate management to payroll and complete tea factory operations.')) ?></p>
 
-    <div class="pricing-grid">
+    <div class="pricing-toggle" id="pricingToggle" role="group" aria-label="<?= e(t('Billing period')) ?>">
+      <button type="button" class="pricing-toggle-btn active" data-period="monthly" aria-pressed="true"><?= e(t('Monthly')) ?></button>
+      <button type="button" class="pricing-toggle-btn" data-period="annual" aria-pressed="false">
+        <?= e(t('Annually')) ?>
+        <?php if ($pricingDiscount > 0): ?><span class="pricing-save"><?= e(t('SAVE')) ?> <?= e(rtrim(rtrim(number_format($pricingDiscount, 1), '0'), '.')) ?>%</span><?php endif; ?>
+      </button>
+    </div>
+
+    <div class="pricing-grid" id="pricingGrid">
       <?php foreach ($pricingTiers as $tier): ?>
         <div class="pricing-card<?= $tier['featured'] ? ' featured' : '' ?>">
-          <?php if ($tier['badge'] !== ''): ?><span class="pricing-badge"><?= e($tier['badge']) ?></span><?php endif; ?>
-          <span class="pricing-label"><?= e($tier['label']) ?></span>
+          <div class="pricing-head">
+            <span class="pricing-label"><?= e($tier['label']) ?></span>
+            <?php if ($tier['badge'] !== ''): ?><span class="pricing-badge"><?= e($tier['badge']) ?></span><?php endif; ?>
+          </div>
           <p class="pricing-name"><?= e($tier['name']) ?></p>
           <div class="pricing-price">
             <span class="pricing-currency">LKR</span>
-            <span class="pricing-amount"><?= e($tier['price']) ?></span>
-            <span class="pricing-period">/month</span>
+            <span class="pricing-amount" data-monthly="<?= e($tier['price']) ?>" data-annual="<?= e($tier['annual']) ?>"><?= e($tier['price']) ?></span>
+            <span class="pricing-period" data-monthly="<?= e(t('per estate / month')) ?>" data-annual="<?= e(t('per estate / year')) ?>"><?= e(t('per estate / month')) ?></span>
           </div>
-          <?php if ($tier['note'] !== ''): ?><p class="pricing-note"><?= e($tier['note']) ?></p><?php endif; ?>
+          <p class="pricing-note" data-monthly="<?= e($pricingNoteMonthly) ?>" data-annual="<?= e($pricingNoteAnnual) ?>"><?= e($pricingNoteMonthly) ?></p>
           <div class="pricing-divider"></div>
           <?php if ($tier['included'] !== ''): ?><p class="pricing-included"><?= e($tier['included']) ?></p><?php endif; ?>
           <ul class="pricing-features">
             <?php foreach ($tier['features'] as $feat): ?>
               <li>
-                <span class="pricing-tick"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,10.5 8.5,14 15,6.5"/></svg></span>
+                <svg class="pricing-tick" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5,10.5 8.5,14.5 15.5,6"/></svg>
                 <span><?= e($feat) ?></span>
               </li>
             <?php endforeach; ?>
           </ul>
+          <?php if ($tier['btn_text'] !== ''): ?>
+            <a href="<?= e($tier['btn_link']) ?>" class="pricing-btn<?= $tier['featured'] ? ' solid' : '' ?>"><?= e($tier['btn_text']) ?></a>
+          <?php endif; ?>
         </div>
       <?php endforeach; ?>
     </div>

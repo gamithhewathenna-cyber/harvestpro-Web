@@ -148,6 +148,21 @@ return [
     '14-day free trial on online signup. No charge until you subscribe.' =>
         'මාර්ගගත ලියාපදිංචියේදී දින 14ක නොමිලේ අත්හදා බැලීමක්. ඔබ දායක වන තෙක් ගාස්තුවක් නැත.',
 
+    'Billing period' => 'බිල්පත් කාලය',
+    'Monthly' => 'මාසිකව',
+    'Annually' => 'වාර්ෂිකව',
+    'SAVE' => 'ඉතිරි කරන්න',
+    'per estate / month' => 'වත්තකට / මසකට',
+    'per estate / year' => 'වත්තකට / වසරකට',
+    'Price is per estate, per month. Extra estates are billed at this same rate.' =>
+        'මිල වත්තකට, මසකට වේ. අමතර වතු සඳහාද මෙම අනුපාතයෙන්ම බිල්පත් කෙරේ.',
+    'Price is per estate, per year (billed annually). Extra estates are billed at this same rate.' =>
+        'මිල වත්තකට, වසරකට වේ (වාර්ෂිකව බිල්පත් කෙරේ). අමතර වතු සඳහාද මෙම අනුපාතයෙන්ම බිල්පත් කෙරේ.',
+    'Professional Tier' => 'වෘත්තීය මට්ටම',
+    'Harvest Pro Factory, Payroll & Operations Suite' => 'Harvest Pro කර්මාන්ත ශාලා, වැටුප් සහ මෙහෙයුම් පැකේජය',
+    'Purchase Basic System' => 'මූලික පද්ධතිය මිලදී ගන්න',
+    'Get Factory & Payroll' => 'කර්මාන්ත ශාලා සහ වැටුප් ලබා ගන්න',
+
     'Basic Tier' => 'මූලික මට්ටම',
     'Harvest Pro Base Estate Management Plan' => 'Harvest Pro මූලික වතු කළමනාකරණ සැලැස්ම',
     'Dashboard & Estate Overview

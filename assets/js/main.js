@@ -4,6 +4,28 @@
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Pricing Monthly / Annually switch: every price, period label and note in
+  // the grid carries both versions in data-monthly / data-annual, so this
+  // just swaps the text — no prices are calculated client-side.
+  var pricingToggle = document.getElementById('pricingToggle');
+  var pricingGrid = document.getElementById('pricingGrid');
+  if (pricingToggle && pricingGrid) {
+    var toggleBtns = pricingToggle.querySelectorAll('.pricing-toggle-btn');
+    toggleBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var period = btn.getAttribute('data-period');
+        toggleBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        pricingGrid.querySelectorAll('[data-monthly][data-annual]').forEach(function (el) {
+          el.textContent = el.getAttribute(period === 'annual' ? 'data-annual' : 'data-monthly');
+        });
+      });
+    });
+  }
+
   // First-visit language prompt: "Skip" just dismisses it and remembers not
   // to ask again — it doesn't change the language, so no page reload needed
   // (English/Sinhala instead link to ?lang=.. and reload like normal).

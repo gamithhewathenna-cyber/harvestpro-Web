@@ -140,6 +140,6 @@ if ($ytTutorials):
 <script src="/assets/js/youtube-tutorials.js?v=1.1" defer></script>
 <?php endif; ?>
 
-<script src="/assets/js/main.js?v=1.7"></script>
+<script src="/assets/js/main.js?v=1.8"></script>
 </body>
 </html>
