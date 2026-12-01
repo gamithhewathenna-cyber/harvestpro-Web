@@ -64,7 +64,7 @@ function field_groups(): array
                 'pricing2_price'          => ['Tier 2 — Monthly Price per Estate (LKR, e.g. 4,999)', 'text'],
                 'pricing2_badge'          => ['Tier 2 — Badge (e.g. Recommended)', 'text'],
                 'pricing2_included_label' => ['Tier 2 — "Everything in..." Line', 'text'],
-                'pricing2_features'       => ['Tier 2 — Additional Features', 'lines'],
+                'pricing2_features'       => ['Tier 2 — Additional Features (a line ending with ":" becomes a group heading, e.g. "Payroll:")', 'lines'],
                 'pricing2_btn_text'       => ['Tier 2 — Button Text', 'text'],
                 'pricing2_btn_link'       => ['Tier 2 — Button Link', 'text'],
 

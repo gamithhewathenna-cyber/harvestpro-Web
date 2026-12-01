@@ -130,7 +130,7 @@ $pricingDefaults = [
     2 => [
         'label' => 'Professional Tier', 'name' => 'Harvest Pro Factory, Payroll & Operations Suite', 'price' => '4,999',
         'included' => 'Everything in Basic Tier, plus:', 'badge' => 'Recommended',
-        'features' => "Tea Factory Operations\nLeaf Intake & Weighing\nProcessing & Quality Grading\nFactory Inventory & Stock\nBuyer & Sales Management\nFactory Reports & Analytics\nAutomated Payroll Processing\nWorker & Plantation Payroll Views\nDaily Payroll Summary\nPayment Tracking & History\nBulk Payment Actions\nEPF / ETF contributions, Form C & R4\nEmployee loan recoveries",
+        'features' => "Tea Factory:\nTea Factory Operations\nLeaf Intake & Weighing\nProcessing & Quality Grading\nFactory Inventory & Stock\nBuyer & Sales Management\nFactory Reports & Analytics\nPayroll:\nAutomated Payroll Processing\nWorker & Plantation Payroll Views\nDaily Payroll Summary\nPayment Tracking & History\nBulk Payment Actions\nEPF / ETF contributions, Form C & R4\nEmployee loan recoveries",
         'btn_text' => 'Get Factory & Payroll', 'btn_link' => '#contact',
     ],
 ];
@@ -217,7 +217,7 @@ $pageImg   = absolute_url(resolve_image_url($heroSlides[0]['image'] ?? '', 'asse
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 <?php endif; ?>
-<link rel="stylesheet" href="assets/css/style.css?v=6.3">
+<link rel="stylesheet" href="assets/css/style.css?v=6.4">
 <?php if ($themePrimary !== '' || $themeAccent !== ''): ?>
 <style>
 :root {
@@ -399,6 +399,9 @@ $pageImg   = absolute_url(resolve_image_url($heroSlides[0]['image'] ?? '', 'asse
           <?php if ($tier['included'] !== ''): ?><p class="pricing-included"><?= e($tier['included']) ?></p><?php endif; ?>
           <ul class="pricing-features">
             <?php foreach ($tier['features'] as $feat): ?>
+              <?php if (substr($feat, -1) === ':'): /* a line ending in ":" is a group heading */ ?>
+              <li class="pricing-group"><?= e(rtrim($feat, ':')) ?></li>
+              <?php continue; endif; ?>
               <li>
                 <svg class="pricing-tick" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5,10.5 8.5,14.5 15.5,6"/></svg>
                 <span><?= e($feat) ?></span>
